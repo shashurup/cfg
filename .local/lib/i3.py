@@ -1,3 +1,4 @@
+from itertools import groupby, dropwhile
 import json
 import socket
 import subprocess
@@ -103,7 +104,7 @@ sock = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
 sock.connect(sock_path)
 
 action = sys.argv[1]
-if action == 'workspace':
+if action == 'workset':
     prefix = sys.argv[2] if len(sys.argv) > 2 else ''
     wss = list_workspaces(sock)
     target = []
@@ -127,6 +128,23 @@ if action == 'workspace':
             elif not prefix:
                 prefix = str(new_num)
         run_command(sock, f'workspace {prefix}')
+elif action == 'next-in-workset':
+    wss = list_workspaces(sock)
+    focused = [ws for ws in wss if ws['focused']]
+    if focused:
+        cur_ws_name = focused[0]['name']
+        cur_num = workspace_num(cur_ws_name)
+        workset = [ws for ws in wss if workspace_num(ws['name']) == cur_num]
+        workset.extend(workset)
+        rest = list(dropwhile(lambda ws: ws['name'] != cur_ws_name, workset))
+        next_ws_name = rest[1]['name']
+        run_command(sock, f'workspace {next_ws_name}')
+elif action == 'move-to-new-workspace':
+    wss = list_workspaces(sock)
+    new_num = new_workspace_num(wss)
+    run_command(sock,
+                f'move container to workspace {new_num}; '
+                f'workspace {new_num}')
 elif action == 'menu':
     wss = list_workspaces(sock)
     new_num = new_workspace_num(wss)
