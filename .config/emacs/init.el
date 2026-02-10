@@ -214,10 +214,10 @@
   :config (progn
             (defun my-jump ()
               (interactive)
-              (consult-buffer (list  consult--source-hidden-buffer
-                                     consult--source-buffer
+              (consult-buffer (list  consult-source-hidden-buffer
+                                     consult-source-buffer
                                      (map-merge 'plist
-                                                consult--source-recent-file
+                                                consult-source-recent-file
                                                 '(:narrow ?r :hidden t))
                                      consult-project-extra--source-file
                                      (map-merge 'plist
@@ -314,7 +314,7 @@
 
 ;; Themes
 (use-package doom-themes
-  :config (load-theme 'doom-material t))
+  :config (load-theme 'doom-gruvbox t))
 
 ;; Allow using other frames to jump to the already opened buffer
 ;; Used to jump to a cider REPL buffer
