@@ -214,15 +214,21 @@
   :config (progn
             (defun my-jump ()
               (interactive)
-              (consult-buffer (list  consult-source-hidden-buffer
-                                     consult-source-buffer
-                                     (map-merge 'plist
-                                                consult-source-recent-file
-                                                '(:narrow ?r :hidden t))
-                                     consult-project-extra--source-file
-                                     (map-merge 'plist
-                                                consult-project-extra--source-project
-                                                '(:hidden t)))))))
+              (if (consult--project-root)
+                  (consult-buffer (list  consult-source-hidden-buffer
+                                         consult-source-buffer
+                                         (map-merge 'plist
+                                                    consult-source-recent-file
+                                                    '(:narrow ?r :hidden t))
+                                         consult-project-extra--source-file
+                                         (map-merge 'plist
+                                                    consult-project-extra--source-project
+                                                    '(:hidden t))))
+                  (consult-buffer (list  consult-source-hidden-buffer
+                                         consult-source-buffer
+                                         (map-merge 'plist
+                                                    consult-source-recent-file
+                                                    '(:narrow ?r :hidden t))))))))
 
 
 (use-package consult-eglot
