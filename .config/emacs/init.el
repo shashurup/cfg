@@ -310,6 +310,9 @@
 (setq dired-listing-switches "-l")
 (put 'dired-find-alternate-file 'disabled nil)
 
+(setq plantuml-jar-path "/usr/share/java/plantuml/plantuml.jar")
+(setq plantuml-default-exec-mode 'jar)
+(setq plantuml-output-type "png")
 
 ;; Open new frames by default so that window manager
 ;; can be used for managing windows
